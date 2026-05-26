@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform, useInView } from "framer-motion";
 import Lenis from "lenis";
 import GlassP from "./GlassP.jsx";
-import CarScroll from "./CarScroll.jsx";
+import ScrubCar from "./ScrubCar.jsx";
 import { Spotlight } from "./Spotlight.jsx";
 import { SplineScene } from "./SplineScene.jsx";
 
@@ -125,6 +125,30 @@ function HGallery() {
   );
 }
 
+function Tile({ img, tag, title, kind }) {
+  const ref = useRef(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const y = useTransform(scrollYProgress, [0, 1], ["-9%", "9%"]);
+  return (
+    <Reveal className={"stile " + kind} ref={ref}>
+      <div className="smedia"><motion.img style={{ y }} src={img} alt={title} /></div>
+      <div className="scap"><span className="cs-tag">{tag}</span><h3>{title}</h3></div>
+    </Reveal>
+  );
+}
+function ShowcaseGrid() {
+  return (
+    <section className="showcase" style={{ paddingTop: 0 }}>
+      <div className="sgrid">
+        <Tile img="/assets/img/show-fashion.jpg" tag="Fashion · Editorial" title="Campaign faces, conjured." kind="portrait" />
+        <Tile img="/assets/img/show-beauty.jpg" tag="Beauty · Product" title="Macro that sells the texture." kind="portrait" />
+        <Tile img="/assets/img/show-supplement.jpg" tag="Product · Advertising" title="Hero shots without the studio." kind="land" />
+        <Tile img="/assets/img/show-interior.jpg" tag="Architecture · Lifestyle" title="Spaces, dressed in light." kind="land" />
+      </div>
+    </section>
+  );
+}
+
 export default function App() {
   const [scrolled, setScrolled] = useState(false);
   const [menu, setMenu] = useState(false);
@@ -210,6 +234,21 @@ export default function App() {
         <span key={k}>AI Visuals<b>·</b>Brand Films<b>·</b>Social Content<b>·</b>Automation<b>·</b>Creative Strategy<b>·</b>Web<b>·</b></span>
       ))}</div></div>
 
+      <section className="spline-sec">
+        <div className="spline-card">
+          <Spotlight fill="#22D3EE" />
+          <div className="left">
+            <span className="spline-badge">Interactive 3D · powered by Spline</span>
+            <h2>Bring your brand to life in 3D.</h2>
+            <p>Real-time interactive scenes — product configurators, hero objects, immersive demos your visitors can drag and explore right in the browser.</p>
+            <p className="spline-note">Demo scene (placeholder) — swap for your own branded Spline scene anytime.</p>
+          </div>
+          <div className="right">
+            <SplineScene scene="https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode" className="spline-canvas" />
+          </div>
+        </div>
+      </section>
+
       <section className="showcase" id="work">
         <div className="sec-head">
           <div><Reveal as="span" className="label">Selected work</Reveal><Reveal as="h2" className="sec-title" i={1}>What a prompt<br />can <em>become.</em></Reveal></div>
@@ -217,9 +256,9 @@ export default function App() {
         </div>
       </section>
 
-      <CarScroll />
+      <ScrubCar />
 
-      <HGallery />
+      <ShowcaseGrid />
 
       <section className="sec" id="services">
         <div className="sec-head">
@@ -257,21 +296,6 @@ export default function App() {
               <div className="by"><div className="av">{av}</div><div><div className="nm">{nm}</div><div className="rl">{rl}</div></div></div>
             </Reveal>
           ))}
-        </div>
-      </section>
-
-      <section className="spline-sec">
-        <div className="spline-card">
-          <Spotlight fill="#22D3EE" />
-          <div className="left">
-            <span className="spline-badge">Interactive 3D · powered by Spline</span>
-            <h2>Bring your brand to life in 3D.</h2>
-            <p>Real-time interactive scenes — product configurators, hero objects, immersive demos your visitors can drag and explore.</p>
-            <p className="spline-note">Demo scene (placeholder robot) — swap for your own Spline scene URL anytime.</p>
-          </div>
-          <div className="right">
-            <SplineScene scene="https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode" className="spline-canvas" />
-          </div>
         </div>
       </section>
 
