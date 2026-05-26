@@ -2,6 +2,9 @@ import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform, useInView } from "framer-motion";
 import Lenis from "lenis";
 import GlassP from "./GlassP.jsx";
+import CarScroll from "./CarScroll.jsx";
+import { Spotlight } from "./Spotlight.jsx";
+import { SplineScene } from "./SplineScene.jsx";
 
 const EASE = [0.19, 1, 0.22, 1];
 const rise = {
@@ -135,6 +138,7 @@ export default function App() {
     if (!reduce) {
       lenis = new Lenis({ duration: 1.15, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)) });
       lenisRef.current = lenis;
+      window.lenis = lenis;
       const loop = (time) => { lenis.raf(time); raf = requestAnimationFrame(loop); };
       raf = requestAnimationFrame(loop);
       lenis.on("scroll", ({ scroll }) => { setScrolled(scroll > 40); scrollRef.current = Math.min(scroll / innerHeight, 1); });
@@ -181,6 +185,7 @@ export default function App() {
 
       <header className="hero" id="top">
         <GlassP scrollRef={scrollRef} />
+        <Spotlight fill="#8B5CF6" />
         <div className="hero-inner">
           <motion.span className="eyebrow" variants={rise} custom={1} initial="hidden" animate="show"><span className="pdot" /> AI Creative Studio · Dubai</motion.span>
           <h1>
@@ -210,8 +215,9 @@ export default function App() {
           <div><Reveal as="span" className="label">Selected work</Reveal><Reveal as="h2" className="sec-title" i={1}>What a prompt<br />can <em>become.</em></Reveal></div>
           <Reveal as="p" className="sec-intro" i={2}>No stock. No photoshoots. Every frame below was generated and art-directed by us — for real brands, in days.</Reveal>
         </div>
-        <Feature />
       </section>
+
+      <CarScroll />
 
       <HGallery />
 
@@ -251,6 +257,21 @@ export default function App() {
               <div className="by"><div className="av">{av}</div><div><div className="nm">{nm}</div><div className="rl">{rl}</div></div></div>
             </Reveal>
           ))}
+        </div>
+      </section>
+
+      <section className="spline-sec">
+        <div className="spline-card">
+          <Spotlight fill="#22D3EE" />
+          <div className="left">
+            <span className="spline-badge">Interactive 3D · powered by Spline</span>
+            <h2>Bring your brand to life in 3D.</h2>
+            <p>Real-time interactive scenes — product configurators, hero objects, immersive demos your visitors can drag and explore.</p>
+            <p className="spline-note">Demo scene (placeholder robot) — swap for your own Spline scene URL anytime.</p>
+          </div>
+          <div className="right">
+            <SplineScene scene="https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode" className="spline-canvas" />
+          </div>
         </div>
       </section>
 

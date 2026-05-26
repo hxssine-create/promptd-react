@@ -167,6 +167,36 @@ footer{border-top:1px solid var(--line);padding:30px var(--pad);display:flex;jus
 footer .copy{font-size:11px;color:var(--faint)}
 footer .fl a{font-size:12px;color:var(--muted);margin-left:22px;transition:color .3s}footer .fl a:hover{color:var(--violet)}
 
+/* SPOTLIGHT (21st.dev / aceternity, adapted) */
+.spotlight{position:absolute;top:0;left:0;height:169%;width:138%;pointer-events:none;z-index:1;opacity:0;animation:spot 2.4s .4s var(--ease) forwards}
+@media(min-width:1024px){.spotlight{width:84%}}
+@keyframes spot{0%{opacity:0;transform:translate(-72%,-62%) scale(.5)}100%{opacity:1;transform:translate(-50%,-40%) scale(1)}}
+
+/* CAR SCROLL sequence (GT3 RS advances + text reveals on scroll) */
+.carscroll{height:240vh;position:relative;z-index:1}
+.cs-sticky{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.cs-media{position:absolute;inset:0;z-index:0}
+.cs-media video{width:100%;height:112%;object-fit:cover}
+.cs-vig{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 28%,rgba(10,10,10,.5) 72%,var(--bg) 100%),linear-gradient(0deg,rgba(10,10,10,.7),transparent 55%)}
+.cs-text{position:relative;z-index:2;text-align:center;padding:0 var(--pad);max-width:900px}
+.cs-tag{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--neon);margin-bottom:18px}
+.cs-text h2{font-family:var(--display);font-weight:500;font-size:clamp(30px,6vw,80px);line-height:1.02;letter-spacing:-.03em}
+.cs-text h2 em{color:var(--violet)}
+.cs-text p{margin:26px auto 0;max-width:520px;color:var(--fg);font-size:16px;line-height:1.6;opacity:.92}
+
+/* SPLINE section */
+.spline-sec{padding:clamp(60px,8vw,120px) var(--pad);position:relative;z-index:1}
+.spline-card{position:relative;overflow:hidden;border-radius:16px;border:1px solid var(--line);background:rgba(10,10,10,.96);min-height:480px;display:flex}
+.spline-card .left{flex:1;padding:clamp(28px,4vw,52px);position:relative;z-index:10;display:flex;flex-direction:column;justify-content:center}
+.spline-card .right{flex:1;position:relative;min-height:300px}
+.spline-card .right canvas{width:100%!important;height:100%!important}
+.spline-fallback{width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:var(--faint);font-size:13px;letter-spacing:2px}
+.spline-badge{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--neon)}
+.spline-card h2{font-family:var(--display);font-weight:500;font-size:clamp(28px,3.6vw,46px);letter-spacing:-.02em;margin-top:10px;line-height:1.05}
+.spline-card .left p{color:var(--muted);max-width:420px;margin-top:14px;line-height:1.6}
+.spline-note{font-size:11px;color:var(--faint);margin-top:18px}
+@media(max-width:768px){.spline-card{flex-direction:column}.spline-card .right{min-height:320px}}
+
 @media(max-width:860px){.about-grid{grid-template-columns:1fr;gap:44px}.tst-grid{grid-template-columns:1fr}.svc-row{grid-template-columns:40px 1fr;gap:14px}.svc-row p,.svc-row .arr{display:none}}
 @media(max-width:768px){
   .n-links{display:none}.ham{display:flex}
