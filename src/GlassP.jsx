@@ -49,9 +49,9 @@ function PMesh({ scrollRef }) {
       g.rotation.y = t * 0.3 + state.pointer.x * 0.6 + sp * Math.PI * 1.1;
       g.rotation.x = Math.sin(t * 0.6) * 0.08 + state.pointer.y * 0.4 + sp * 0.5;
       g.rotation.z = Math.cos(t * 0.5) * 0.05;
-      g.position.x = portrait ? 0 : 2.2;
-      g.position.y = (portrait ? 1.35 : 0) + Math.sin(t * 1.2) * 0.12 - sp * 1.4;
-      g.scale.setScalar(portrait ? 0.7 : 0.82);
+      g.position.x = portrait ? 0.4 : 2.2;
+      g.position.y = (portrait ? 2.3 : 0) + Math.sin(t * 1.2) * 0.12 - sp * 1.4;
+      g.scale.setScalar(portrait ? 0.45 : 0.82);
     }
     if (node.current) node.current.material.emissiveIntensity = 0.9 + Math.sin(t * 3) * 0.3;
   });
