@@ -3,6 +3,7 @@ import { motion, useScroll, useTransform, useInView } from "framer-motion";
 import Lenis from "lenis";
 import GlassP from "./GlassP.jsx";
 import ScrubCar from "./ScrubCar.jsx";
+import VideoIntro from "./VideoIntro.jsx";
 import { Spotlight } from "./Spotlight.jsx";
 import { SplineScene } from "./SplineScene.jsx";
 
@@ -155,6 +156,14 @@ export default function App() {
   const [loaded, setLoaded] = useState(false);
   const scrollRef = useRef(0);
   const lenisRef = useRef(null);
+  const heroRef = useRef(null);
+
+  const updateHeroProgress = () => {
+    const el = heroRef.current;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    scrollRef.current = Math.max(0, Math.min(-r.top / innerHeight + 1, 1));
+  };
 
   useEffect(() => {
     const reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;
@@ -165,9 +174,9 @@ export default function App() {
       window.lenis = lenis;
       const loop = (time) => { lenis.raf(time); raf = requestAnimationFrame(loop); };
       raf = requestAnimationFrame(loop);
-      lenis.on("scroll", ({ scroll }) => { setScrolled(scroll > 40); scrollRef.current = Math.min(scroll / innerHeight, 1); });
+      lenis.on("scroll", ({ scroll }) => { setScrolled(scroll > 40); updateHeroProgress(); });
     } else {
-      onS = () => { setScrolled(scrollY > 40); scrollRef.current = Math.min(scrollY / innerHeight, 1); };
+      onS = () => { setScrolled(scrollY > 40); updateHeroProgress(); };
       addEventListener("scroll", onS, { passive: true });
     }
     const t = setTimeout(() => setLoaded(true), 850);
@@ -207,25 +216,27 @@ export default function App() {
         <div className="ham" onClick={() => setMenu(true)}><span /><span /><span /></div>
       </nav>
 
-      <header className="hero" id="top">
+      <VideoIntro go={go} />
+
+      <header className="hero" ref={heroRef}>
         <GlassP scrollRef={scrollRef} />
         <Spotlight fill="#8B5CF6" />
         <div className="hero-inner">
-          <motion.span className="eyebrow" variants={rise} custom={1} initial="hidden" animate="show"><span className="pdot" /> AI Creative Studio · Dubai</motion.span>
+          <Reveal as="span" className="eyebrow" i={1}><span className="pdot" /> AI Creative Studio · Dubai</Reveal>
           <h1>
-            <span className="line"><motion.span style={{ display: "block" }} initial={{ y: "110%" }} animate={{ y: 0 }} transition={{ duration: 1.1, ease: EASE, delay: 0.1 }}>Stop creating content.</motion.span></span>
-            <span className="line"><motion.span style={{ display: "block" }} initial={{ y: "110%" }} animate={{ y: 0 }} transition={{ duration: 1.1, ease: EASE, delay: 0.22 }}>Start <em>prompting</em> it.</motion.span></span>
+            <span className="line"><motion.span style={{ display: "block" }} initial={{ y: "110%" }} whileInView={{ y: 0 }} viewport={{ once: true, margin: "-15%" }} transition={{ duration: 1.1, ease: EASE, delay: 0.05 }}>We turn prompts</motion.span></span>
+            <span className="line"><motion.span style={{ display: "block" }} initial={{ y: "110%" }} whileInView={{ y: 0 }} viewport={{ once: true, margin: "-15%" }} transition={{ duration: 1.1, ease: EASE, delay: 0.17 }}>into <em>campaigns.</em></motion.span></span>
           </h1>
-          <motion.p className="hero-sub" variants={rise} custom={4} initial="hidden" animate="show">We're the AI creative studio behind brands that look a tier above their budget. Cinematic visuals, films, and systems — generated, art-directed, and delivered in days, not weeks.</motion.p>
-          <motion.div className="hero-cta" variants={rise} custom={5} initial="hidden" animate="show">
+          <Reveal as="p" className="hero-sub" i={3}>We're the AI creative studio behind brands that look a tier above their budget. Cinematic visuals, films, and systems — generated, art-directed, and delivered in days, not weeks.</Reveal>
+          <Reveal className="hero-cta" i={4}>
             <a className="btn btn-w" href="#work" onClick={(e) => go(e, "#work")}><span>See the work</span> <Arrow /></a>
             <a className="btn btn-o" href="#contact" onClick={(e) => go(e, "#contact")}>Book a free call</a>
-          </motion.div>
+          </Reveal>
         </div>
         <div className="hero-foot">
-          <motion.div className="trust" variants={rise} custom={6} initial="hidden" animate="show">Trusted by brands across UAE &amp; Europe
+          <Reveal className="trust" i={5}>Trusted by brands across UAE &amp; Europe
             <div className="logos">{["FORMULA", "SCKARE.", "DISC", "SPS", "MUSCADIN"].map((b) => <span key={b}>{b}</span>)}</div>
-          </motion.div>
+          </Reveal>
           <div className="scrollcue">Scroll <span className="bar" /></div>
         </div>
       </header>
