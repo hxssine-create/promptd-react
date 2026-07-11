@@ -7,6 +7,7 @@ import {
 } from "framer-motion";
 import Lenis from "lenis";
 import ScrubCar from "./ScrubCar.jsx";
+import VideoIntro from "./VideoIntro.jsx";
 import { Spotlight } from "./Spotlight.jsx";
 
 const EASE = [0.19, 1, 0.22, 1];
@@ -375,7 +376,8 @@ export default function App() {
       </nav>
 
       <main id="main">
-        <header className="hero" id="top">
+        <VideoIntro go={go} />
+        <header className="hero">
           <Spotlight fill="#8B5CF6" />
           <div className="hero-grid">
             <div className="hero-inner">
