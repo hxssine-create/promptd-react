@@ -14,7 +14,7 @@ export default function ScrubCar() {
       if (!v.duration || isNaN(v.duration)) return;
       const t = Math.max(0, Math.min(v.duration - 0.05, p * v.duration));
       cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => { try { v.currentTime = t; } catch (_) {} });
+      raf = requestAnimationFrame(() => { try { v.currentTime = t; } catch { /* seek before metadata */ } });
     };
     const unsub = scrollYProgress.on("change", apply);
     const onMeta = () => apply(scrollYProgress.get());
@@ -29,7 +29,7 @@ export default function ScrubCar() {
   const hintOp = useTransform(scrollYProgress, [0, 0.08], [1, 0]);
 
   return (
-    <section className="scrub" ref={ref}>
+    <section className="scrub" ref={ref} data-fil="03 · Becomes films">
       <div className="scrub-sticky">
         <video ref={vref} muted playsInline preload="auto" poster="/assets/img/show-auto.jpg">
           <source src="/assets/video/auto-drive.mp4" type="video/mp4" />

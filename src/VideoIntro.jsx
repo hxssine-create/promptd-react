@@ -16,7 +16,7 @@ export default function VideoIntro({ go }) {
       if (!v.duration || isNaN(v.duration)) return;
       const t = Math.max(0, Math.min(v.duration - 0.05, p * v.duration));
       cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => { try { v.currentTime = t; } catch (_) {} });
+      raf = requestAnimationFrame(() => { try { v.currentTime = t; } catch { /* seek before metadata */ } });
     };
     const unsub = scrollYProgress.on("change", apply);
     const onMeta = () => apply(scrollYProgress.get());

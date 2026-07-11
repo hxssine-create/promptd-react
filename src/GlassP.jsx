@@ -22,6 +22,7 @@ function PMesh({ scrollRef }) {
     return g;
   }, []);
 
+  /* eslint-disable react-hooks/purity -- static particle field, generated once */
   const particles = useMemo(() => {
     const N = 160, pos = new Float32Array(N * 3), col = new Float32Array(N * 3);
     const A = new THREE.Color("#8B5CF6"), B = new THREE.Color("#22D3EE");
