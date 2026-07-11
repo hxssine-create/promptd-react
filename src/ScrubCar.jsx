@@ -14,7 +14,7 @@ export default function ScrubCar() {
       if (!v.duration || isNaN(v.duration)) return;
       const t = Math.max(0, Math.min(v.duration - 0.05, p * v.duration));
       cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => { v.currentTime = t; });
+      raf = requestAnimationFrame(() => { try { v.currentTime = t; } catch (_) {} });
     };
     const unsub = scrollYProgress.on("change", apply);
     const onMeta = () => apply(scrollYProgress.get());
@@ -31,7 +31,7 @@ export default function ScrubCar() {
   return (
     <section className="scrub" ref={ref}>
       <div className="scrub-sticky">
-        <video ref={vref} muted playsInline preload="metadata" poster="/assets/img/show-auto.jpg" aria-label="AI-generated automotive campaign film">
+        <video ref={vref} muted playsInline preload="auto" poster="/assets/img/show-auto.jpg">
           <source src="/assets/video/auto-drive.mp4" type="video/mp4" />
           <source src="/assets/video/auto.mp4" type="video/mp4" />
         </video>
