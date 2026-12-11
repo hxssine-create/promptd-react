@@ -1,4 +1,4 @@
-# PROMPTD AI — React/Vite · Netlify config
+# PROMPTD · Vite + React, deployed on Netlify
 [build]
   command = "npm run build"
   publish = "dist"
@@ -6,13 +6,28 @@
 [build.environment]
   NODE_VERSION = "20"
 
-# SPA fallback
+# Single-page app: unknown paths fall back to index.html
 [[redirects]]
   from = "/*"
   to = "/index.html"
   status = 200
 
+# Hashed bundles and fonts never change under the same name
+[[headers]]
+  for = "/static/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Media in public/assets keeps its file name when replaced: cache a day, refresh in the background
 [[headers]]
   for = "/assets/*"
   [headers.values]
-    Cache-Control = "public, max-age=31536000, immutable"
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
