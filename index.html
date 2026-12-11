@@ -4,49 +4,103 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#0a0a0a" />
-    <title>PROMPTD AI — AI Creative Studio · Dubai</title>
-    <meta name="description" content="The AI creative studio behind brands that look a tier above their budget. Cinematic visuals, films, and systems — delivered in days, not weeks. Dubai · Europe." />
+    <meta name="theme-color" content="#050507" />
+    <title>PROMPTD AI · AI Creative Studio in Dubai | Visuals, Films, Automation</title>
+    <meta name="description" content="PROMPTD AI is an AI creative studio in Dubai. AI-generated visuals, brand films, creative strategy and marketing automation for brands in the UAE and Europe. Delivered in days, not weeks." />
     <link rel="canonical" href="https://promptd.me/" />
-    <meta property="og:title" content="PROMPTD AI — AI Creative Studio" />
-    <meta property="og:description" content="Cinematic visuals, films & systems, generated and art-directed. Delivered in days, not weeks." />
-    <meta property="og:image" content="https://promptd.me/assets/img/og-reveal.jpg" />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PROMPTD AI" />
     <meta property="og:url" content="https://promptd.me/" />
-    <meta property="og:locale" content="en_AE" />
+    <meta property="og:title" content="PROMPTD AI · AI Creative Studio in Dubai" />
+    <meta property="og:description" content="AI-generated visuals, brand films and marketing systems, art-directed by humans. Delivered in days, not weeks." />
+    <meta property="og:image" content="https://promptd.me/assets/img/og-reveal.jpg" />
+    <meta property="og:image:width" content="1920" />
+    <meta property="og:image:height" content="1080" />
+    <meta property="og:image:alt" content="PROMPTD AI. Stop creating content. Start prompting it." />
+    <meta property="og:locale" content="en_US" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="PROMPTD AI — AI Creative Studio" />
-    <meta name="twitter:description" content="Campaign-grade AI visuals, films and creative systems — delivered in days." />
+    <meta name="twitter:title" content="PROMPTD AI · AI Creative Studio in Dubai" />
+    <meta name="twitter:description" content="AI-generated visuals, brand films and marketing systems. Delivered in days, not weeks." />
     <meta name="twitter:image" content="https://promptd.me/assets/img/og-reveal.jpg" />
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%238B5CF6'/><stop offset='1' stop-color='%234C1D95'/></linearGradient></defs><rect x='6' y='6' width='108' height='108' rx='28' fill='url(%23g)'/><path d='M44 34h22a18 18 0 0 1 0 36H56v16H44V34zM56 46v12h9a6 6 0 0 0 0-12h-9z' fill='white'/></svg>" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=DM+Sans:wght@300;400;500;600&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <!--preload-->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "ProfessionalService",
-        "name": "PROMPTD AI",
-        "url": "https://promptd.me/",
-        "image": "https://promptd.me/assets/img/og-reveal.jpg",
-        "description": "AI creative studio producing campaign visuals, films and growth systems for brands.",
-        "email": "hello@promptd.me",
-        "areaServed": ["United Arab Emirates", "Europe"],
-        "sameAs": ["https://instagram.com/promptdai"]
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://promptd.me/#org",
+            "name": "PROMPTD AI",
+            "legalName": "PROMPTD AI FZE",
+            "url": "https://promptd.me/",
+            "logo": "https://promptd.me/logo-512.png",
+            "image": "https://promptd.me/assets/img/og-reveal.jpg",
+            "email": "hello@promptd.me",
+            "sameAs": ["https://instagram.com/promptdai", "https://www.linkedin.com/company/promptdai"],
+            "address": { "@type": "PostalAddress", "addressLocality": "Dubai", "addressCountry": "AE" }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://promptd.me/#site",
+            "url": "https://promptd.me/",
+            "name": "PROMPTD AI",
+            "inLanguage": "en",
+            "publisher": { "@id": "https://promptd.me/#org" }
+          },
+          {
+            "@type": "ProfessionalService",
+            "@id": "https://promptd.me/#service",
+            "name": "PROMPTD AI",
+            "url": "https://promptd.me/",
+            "image": "https://promptd.me/assets/img/og-reveal.jpg",
+            "description": "AI creative studio in Dubai. AI-generated visuals, brand films, creative strategy and marketing automation for brands in the UAE and Europe.",
+            "email": "hello@promptd.me",
+            "priceRange": "$$",
+            "areaServed": ["Dubai", "United Arab Emirates", "Europe"],
+            "address": { "@type": "PostalAddress", "addressLocality": "Dubai", "addressCountry": "AE" },
+            "parentOrganization": { "@id": "https://promptd.me/#org" },
+            "hasOfferCatalog": {
+              "@type": "OfferCatalog",
+              "name": "Services",
+              "itemListElement": [
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Content retainer",
+                    "description": "Monthly visuals and reels, delivered ready to post."
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Brand films",
+                    "description": "AI-made films for launches, ads and campaigns."
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Systems",
+                    "description": "Sites, automations and AI assistants that keep selling."
+                  }
+                }
+              ]
+            }
+          }
+        ]
       }
     </script>
   </head>
   <body>
     <div id="root"></div>
-    <noscript>PROMPTD AI is an AI creative studio in Dubai producing campaign visuals, films and creative systems for brands across the UAE and Europe. Contact hello@promptd.me.</noscript>
-    <form name="project-inquiry" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="bot-field" hidden>
-      <input type="hidden" name="form-name" value="project-inquiry" />
-      <input name="bot-field" />
-      <input name="name" />
-      <input name="email" type="email" />
-      <input name="company" />
-      <textarea name="message"></textarea>
-    </form>
+    <!-- Script-free version of the page, generated at build time from src/content.js (see vite.config.js). -->
+    <noscript><!--static--></noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

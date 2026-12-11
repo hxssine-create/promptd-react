@@ -1,229 +1,204 @@
-import { useEffect, useRef, useState } from "react";
-import { motion, useMotionValue, useMotionTemplate, useScroll, useSpring, useTransform, AnimatePresence } from "framer-motion";
-import Lenis from "lenis";
-import CinematicIntro from "./CinematicIntro.jsx";
-import Filament from "./Filament.jsx";
-import ScrubCar from "./ScrubCar.jsx";
-import { Arrow, CharsIn, Cursor, EASE, Logo, Magnetic } from "./fx.jsx";
-import { About, Cta, Footer, Marquee, Services, Showcase, SplineSec, Testimonials } from "./sections.jsx";
+// App shell: smooth scroll, navigation, and the page sections in order.
+import { useEffect, useState } from 'react'
+import Lenis from 'lenis'
+import { AnimatePresence, MotionConfig, motion, useMotionValueEvent, useReducedMotion, useScroll } from 'framer-motion'
+import { NAV, SITE } from './content.js'
+import { EASE, scroller, scrollToId } from './core.js'
+import { Anchor, Logo } from './lib.jsx'
+import { Clients, Hero } from './sections/Hero.jsx'
+import { Cases, Stills } from './sections/Work.jsx'
+import { Offers } from './sections/Offers.jsx'
+import { Film } from './sections/Film.jsx'
+import { Process, Studio } from './sections/Studio.jsx'
+import { Contact, Footer } from './sections/Contact.jsx'
 
-/* ---------- loader: counter + curtain ---------- */
-function Loader({ done }) {
-  const [n, setN] = useState(0);
+// Which nav item lights up while a given section crosses the middle of the screen.
+const SECTION_NAV = { work: 'work', services: 'services', visuals: 'work', film: 'work', process: 'process' }
+const WATCHED = ['top', 'work', 'services', 'visuals', 'film', 'process', 'about', 'contact']
+const MENU = [...NAV, { id: 'contact', label: 'Contact' }]
+
+function useActiveSection() {
+  const [active, setActive] = useState(null)
   useEffect(() => {
-    const s = performance.now();
-    let raf;
-    const step = (now) => {
-      const p = Math.min((now - s) / 1100, 1);
-      setN(Math.round(100 * (1 - Math.pow(1 - p, 2.4))));
-      if (p < 1) raf = requestAnimationFrame(step);
-    };
-    raf = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(raf);
-  }, []);
-  return (
-    <div className={"loader" + (done ? " done" : "")}>
-      <div className="l-in">
-        <Logo size={52} />
-        <p>PROMPTD AI</p>
-        <div className="l-bar"><span style={{ width: n + "%" }} /></div>
-      </div>
-      <div className="l-count">{n}</div>
-    </div>
-  );
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) setActive(SECTION_NAV[entry.target.id] ?? null)
+        }
+      },
+      { rootMargin: '-45% 0px -54% 0px' },
+    )
+    for (const id of WATCHED) {
+      const el = document.getElementById(id)
+      if (el) observer.observe(el)
+    }
+    return () => observer.disconnect()
+  }, [])
+  return active
 }
 
-/* ---------- nav ---------- */
-function Nav({ go, openMenu }) {
-  const [scrolled, setScrolled] = useState(false);
-  const [hidden, setHidden] = useState(false);
-  const { scrollYProgress } = useScroll();
-  const prog = useSpring(scrollYProgress, { stiffness: 140, damping: 26, mass: 0.4 });
-  useEffect(() => {
-    let last = 0;
-    const on = () => {
-      const yy = window.lenis ? window.lenis.scroll : scrollY;
-      setScrolled(yy > 40);
-      setHidden(yy > last && yy > innerHeight * 0.8);
-      last = yy;
-    };
-    if (window.lenis) { window.lenis.on("scroll", on); return () => window.lenis && window.lenis.off("scroll", on); }
-    addEventListener("scroll", on, { passive: true });
-    return () => removeEventListener("scroll", on);
-  }, []);
-  return (
-    <nav className={(scrolled ? "scrolled" : "") + (hidden ? " hide" : "")}>
-      <motion.span className="n-prog" style={{ scaleX: prog }} />
-      <a href="#top" className="n-logo" onClick={(e) => go(e, "#top")}><Logo /><span className="n-name">PROMPTD AI</span></a>
-      <div className="n-links">
-        {[["#work", "Work"], ["#services", "Services"], ["#about", "About"]].map(([h, l]) => (
-          <a key={h} href={h} onClick={(e) => go(e, h)} className="n-a"><span className="fl"><i>{l}</i><i>{l}</i></span></a>
-        ))}
-        <Magnetic strength={0.25}><a className="n-cta" href="#contact" onClick={(e) => go(e, "#contact")}>Book a call</a></Magnetic>
-      </div>
-      <div className="ham" onClick={openMenu}><span /><span /></div>
-    </nav>
-  );
-}
+function Nav({ open, setOpen }) {
+  const { scrollY } = useScroll()
+  const [scrolled, setScrolled] = useState(false)
+  const [hidden, setHidden] = useState(false)
+  const active = useActiveSection()
 
-/* ---------- fullscreen menu ---------- */
-function Menu({ close, go }) {
-  const links = [["#work", "Work", "01"], ["#services", "Services", "02"], ["#about", "About", "03"], ["#contact", "Contact", "04"]];
-  return (
-    <motion.div className="mm" initial={{ clipPath: "inset(0 0 100% 0)" }} animate={{ clipPath: "inset(0 0 0% 0)" }} exit={{ clipPath: "inset(0 0 100% 0)" }} transition={{ duration: 0.7, ease: EASE }}>
-      <div className="x" onClick={close}>✕</div>
-      <div className="mm-links">
-        {links.map(([h, l, n], i) => (
-          <motion.a key={h} href={h} onClick={(e) => { go(e, h); close(); }}
-            initial={{ y: 60, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.8, ease: EASE, delay: 0.15 + i * 0.07 }}>
-            <span className="mn">{n}</span>{l}
-          </motion.a>
-        ))}
-      </div>
-      <motion.div className="mm-foot" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }}>
-        <a href="mailto:hello@promptd.me">hello@promptd.me</a>
-        <span>Dubai · Europe</span>
-      </motion.div>
-    </motion.div>
-  );
-}
+  useMotionValueEvent(scrollY, 'change', (y) => {
+    const previous = scrollY.getPrevious() ?? 0
+    setScrolled(y > 24)
+    if (Math.abs(y - previous) < 2) return
+    setHidden(y > window.innerHeight * 0.8 && y > previous)
+  })
 
-/* ---------- hero: floating work cards, mouse + scroll reactive ---------- */
-const FLOATS = [
-  { img: "/assets/img/show-fashion.jpg", tag: "Fashion", cls: "fa", depth: 26, drift: -60 },
-  { img: "/assets/img/show-beauty.jpg", tag: "Beauty", cls: "fb", depth: -18, drift: -110 },
-  { img: "/assets/img/show-auto.jpg", tag: "Automotive", cls: "fc", depth: 36, drift: -160 },
-];
-function Float({ f, mx, my, sp, i, play }) {
-  const x = useTransform(mx, (v) => v * f.depth);
-  const y = useTransform([my, sp], ([m, s]) => m * f.depth + s * f.drift);
+  const state = ['nav', scrolled && 'is-scrolled', hidden && !open && 'is-hidden', open && 'is-open']
   return (
-    <motion.div className={"hf " + f.cls} style={{ x, y }}
-      initial={{ opacity: 0, scale: 0.7, rotate: 0, filter: "blur(10px)" }}
-      animate={play
-        ? { opacity: 1, scale: 1, rotate: i === 1 ? -7 : i === 2 ? -3 : 5, filter: "blur(0px)" }
-        : { opacity: 0, scale: 0.7, rotate: 0, filter: "blur(10px)" }}
-      transition={{ duration: 1.4, ease: EASE, delay: 0.55 + i * 0.16 }}>
-      <img src={f.img} alt="" loading="eager" />
-      <span className="hf-tag">{f.tag} — AI generated</span>
-    </motion.div>
-  );
-}
-const fadeUp = {
-  hidden: { opacity: 0, y: 44 },
-  show: (d) => ({ opacity: 1, y: 0, transition: { duration: 1.1, ease: EASE, delay: d } }),
-};
-function Hero({ go, play }) {
-  const ref = useRef(null);
-  const mx = useMotionValue(0), my = useMotionValue(0);
-  const gx = useMotionValue(-600), gy = useMotionValue(-600);
-  const smx = useSpring(mx, { stiffness: 60, damping: 18 });
-  const smy = useSpring(my, { stiffness: 60, damping: 18 });
-  const sgx = useSpring(gx, { stiffness: 120, damping: 24 });
-  const sgy = useSpring(gy, { stiffness: 120, damping: 24 });
-  const glow = useMotionTemplate`radial-gradient(440px at ${sgx}px ${sgy}px, rgba(124,58,237,.16), transparent 70%)`;
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const move = (e) => {
-    mx.set((e.clientX / innerWidth - 0.5) * 2);
-    my.set((e.clientY / innerHeight - 0.5) * 2);
-    const r = ref.current.getBoundingClientRect();
-    gx.set(e.clientX - r.left); gy.set(e.clientY - r.top);
-  };
-  const anim = play ? "show" : "hidden";
-  return (
-    <header className="hero" id="top" ref={ref} onMouseMove={move}>
-      <div className="aura a1" /><div className="aura a2" />
-      <motion.div className="hero-glow" style={{ background: glow }} />
-      <div className="hfloats">
-        {FLOATS.map((f, i) => <Float f={f} mx={smx} my={smy} sp={scrollYProgress} i={i} play={play} key={f.cls} />)}
-      </div>
-      <div className="hero-inner">
-        <motion.span className="eyebrow" variants={fadeUp} custom={0.15} initial="hidden" animate={anim}><span className="pdot" /> AI Creative Studio · Dubai</motion.span>
-        <CharsIn as="h1" play={play} delay={0.25}
-          lines={[
-            [{ t: "We" }, { t: "turn" }, { t: "prompts" }],
-            [{ t: "into" }, { t: "campaigns.", em: true }],
-          ]} />
-        <motion.p className="hero-sub" variants={fadeUp} custom={0.75} initial="hidden" animate={anim}>The AI creative studio behind brands that look a tier above their budget. Cinematic visuals, films and systems — delivered in days, not weeks.</motion.p>
-        <motion.div className="hero-cta" variants={fadeUp} custom={0.9} initial="hidden" animate={anim}>
-          <Magnetic><a className="btn btn-w" href="#work" onClick={(e) => go(e, "#work")}><span>See the work</span> <Arrow /></a></Magnetic>
-          <Magnetic><a className="btn btn-o" href="#contact" onClick={(e) => go(e, "#contact")}>Book a free call</a></Magnetic>
-        </motion.div>
-      </div>
-      <div className="hero-foot">
-        <motion.div className="trust" variants={fadeUp} custom={1.1} initial="hidden" animate={anim}>Trusted by brands across UAE &amp; Europe
-          <div className="logos">{["FORMULA", "SCKARE.", "DISC", "SPS", "MUSCADIN"].map((b) => <span key={b}>{b}</span>)}</div>
-        </motion.div>
-        <div className="scrollcue">Scroll <span className="bar" /></div>
+    <header className={state.filter(Boolean).join(' ')}>
+      <div className="nav-in wrap">
+        <Anchor to="top" className="brand" aria-label="PROMPTD, back to top" onNavigate={() => setOpen(false)}>
+          <Logo />
+          <span>PROMPTD</span>
+        </Anchor>
+        <nav className="nav-links" aria-label="Primary">
+          {NAV.map((link) => (
+            <Anchor
+              key={link.id}
+              to={link.id}
+              className={active === link.id ? 'is-active' : undefined}
+              aria-current={active === link.id ? 'location' : undefined}
+            >
+              {link.label}
+            </Anchor>
+          ))}
+        </nav>
+        <Anchor to="contact" className="btn btn-primary btn-sm nav-cta">
+          Book a call
+        </Anchor>
+        <button
+          type="button"
+          className="burger"
+          aria-expanded={open}
+          aria-controls="menu"
+          aria-label={open ? 'Close menu' : 'Open menu'}
+          onClick={() => setOpen(!open)}
+        >
+          <i />
+          <i />
+        </button>
       </div>
     </header>
-  );
+  )
+}
+
+function Menu({ close }) {
+  return (
+    <motion.div
+      className="menu"
+      id="menu"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.3 }}
+    >
+      <nav className="menu-links" aria-label="Menu">
+        {MENU.map((link, i) => (
+          <motion.div
+            key={link.id}
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: EASE, delay: 0.06 + i * 0.05 }}
+          >
+            <Anchor to={link.id} onNavigate={close}>
+              <span>{link.label}</span>
+              <small>{String(i + 1).padStart(2, '0')}</small>
+            </Anchor>
+          </motion.div>
+        ))}
+      </nav>
+      <div className="menu-foot">
+        <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+        <span>Dubai · Europe</span>
+      </div>
+    </motion.div>
+  )
 }
 
 export default function App() {
-  const [menu, setMenu] = useState(false);
-  const [loaded, setLoaded] = useState(false);
-  const [introDone, setIntroDone] = useState(() =>
-    sessionStorage.getItem("pd_intro") === "1" || matchMedia("(prefers-reduced-motion:reduce)").matches
-  );
-  const lenisRef = useRef(null);
-  const filZoneRef = useRef(null);
+  const reduced = useReducedMotion()
+  const [open, setOpen] = useState(false)
+  const { scrollYProgress } = useScroll()
 
+  // Smooth scroll, unless the visitor asked for reduced motion.
   useEffect(() => {
-    const reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;
-    let lenis, raf;
-    if (!reduce) {
-      lenis = new Lenis({ duration: 1.2, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)) });
-      lenisRef.current = lenis;
-      window.lenis = lenis;
-      const loop = (time) => { lenis.raf(time); raf = requestAnimationFrame(loop); };
-      raf = requestAnimationFrame(loop);
+    if (reduced) return undefined
+    const lenis = new Lenis({
+      autoRaf: true,
+      duration: 1.15,
+      easing: (t) => Math.min(1, 1.001 - 2 ** (-10 * t)),
+    })
+    scroller.lenis = lenis
+    window.lenis = lenis
+    return () => {
+      lenis.destroy()
+      scroller.lenis = null
+      delete window.lenis
     }
-    const t = setTimeout(() => setLoaded(true), 950);
-    return () => { if (lenis) { lenis.destroy(); window.lenis = null; } if (raf) cancelAnimationFrame(raf); clearTimeout(t); };
-  }, []);
+  }, [reduced])
 
+  // Honour a hash in the URL once the sections exist.
   useEffect(() => {
-    const l = lenisRef.current;
-    if (!l) return;
-    if (menu || !introDone) l.stop(); else l.start();
-  }, [menu, introDone]);
+    const id = window.location.hash.slice(1)
+    if (!id) return undefined
+    const frame = requestAnimationFrame(() => scrollToId(id, { immediate: true }))
+    return () => cancelAnimationFrame(frame)
+  }, [])
 
-  const finishIntro = () => {
-    sessionStorage.setItem("pd_intro", "1");
-    scrollTo(0, 0);
-    setIntroDone(true);
-  };
-
-  const go = (e, id) => {
-    e.preventDefault(); setMenu(false);
-    const el = document.querySelector(id);
-    if (el && lenisRef.current) lenisRef.current.scrollTo(el, { offset: 0 });
-    else if (el) el.scrollIntoView({ behavior: "smooth" });
-  };
+  // While the mobile menu is open: lock the page, close on Escape, and close if the window grows
+  // past the width where the menu button exists.
+  useEffect(() => {
+    if (!open) return undefined
+    const wide = window.matchMedia('(min-width: 761px)')
+    const onKey = (event) => {
+      if (event.key === 'Escape') setOpen(false)
+    }
+    const onWide = () => {
+      if (wide.matches) setOpen(false)
+    }
+    scroller.lenis?.stop()
+    document.documentElement.classList.add('is-locked')
+    window.addEventListener('keydown', onKey)
+    wide.addEventListener('change', onWide)
+    return () => {
+      scroller.lenis?.start()
+      document.documentElement.classList.remove('is-locked')
+      window.removeEventListener('keydown', onKey)
+      wide.removeEventListener('change', onWide)
+      // Focus was inside the menu that is going away: hand it back to the button that opened it.
+      if (document.getElementById('menu')?.contains(document.activeElement)) {
+        document.querySelector('.burger')?.focus()
+      }
+    }
+  }, [open])
 
   return (
-    <>
-      <div className="grain" />
-      <Cursor />
-      <Loader done={loaded} />
-      <AnimatePresence>{menu && <Menu close={() => setMenu(false)} go={go} />}</AnimatePresence>
-      <Nav go={go} openMenu={() => setMenu(true)} />
-
-      {!introDone && <CinematicIntro onDone={finishIntro} />}
-      <Hero go={go} play={introDone} />
-      <div className="fil-zone" ref={filZoneRef}>
-        <Filament zoneRef={filZoneRef} />
-        <Marquee />
-        <SplineSec />
-        <Showcase />
-        <ScrubCar />
-        <Services />
-        <About />
-        <Testimonials />
-      </div>
-      <Cta />
-      <Footer go={go} />
-    </>
-  );
+    <MotionConfig reducedMotion="user">
+      <a className="skip" href="#main" inert={open}>
+        Skip to content
+      </a>
+      <motion.div className="progress" style={{ scaleX: scrollYProgress }} aria-hidden="true" />
+      <Nav open={open} setOpen={setOpen} />
+      <AnimatePresence>{open && <Menu key="menu" close={() => setOpen(false)} />}</AnimatePresence>
+      <main id="main" inert={open}>
+        <Hero />
+        <Clients />
+        <Cases />
+        <Offers />
+        <Stills />
+        <Film />
+        <Process />
+        <Studio />
+        <Contact />
+      </main>
+      <Footer inert={open} />
+    </MotionConfig>
+  )
 }
